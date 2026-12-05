@@ -19,7 +19,7 @@ prompt = f"請針對 '{stock_name}' 進行簡短的投資特色分析，回覆�
 
 print("\n🤖 AI 正在進行分析與串流輸出中...\n")
 response = client.models.generate_content_stream(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents=prompt,
 )
 
