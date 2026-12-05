@@ -50,6 +50,7 @@
 
         .badge-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 10px;
         }
@@ -74,6 +75,13 @@
             margin-top: 35px;
             padding-left: 12px;
             border-left: 4px solid var(--accent);
+        }
+
+        h3 {
+            color: #334155;
+            font-size: 1.1rem;
+            margin-top: 22px;
+            margin-bottom: 8px;
         }
 
         /* 技術架構圖樣式 */
@@ -137,11 +145,12 @@
             font-size: 0.9rem;
             overflow-x: auto;
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
-            line-height: 1.5;
+            line-height: 1.6;
+            margin-bottom: 16px;
         }
 
         .terminal-header {
-            color: #64748b;
+            color: #94a3b8;
             margin-bottom: 10px;
             font-size: 0.8rem;
             border-bottom: 1px solid #334155;
@@ -162,56 +171,85 @@
 <div class="container">
     <header>
         <h1>📊 AI 股票與 ETF 投資分析助手</h1>
-        <p>基於 Python 與 Google Gemini API 打造之智慧金融分析工具與自動化部署平台。</p>
+        <p>基於 Python (<code>uv</code>) 與 Google Gemini API 打造之智慧金融分析工具與自動化部署平台。</p>
         <div class="badge-group">
-            <span class="badge">Python 3.12</span>
-            <span class="badge">gemini-3.5-flash-litegit </span>
+            <span class="badge">Python 3.12+ (uv)</span>
+            <span class="badge">gemini-3.5-flash-lite</span>
             <span class="badge">Streaming API</span>
+            <span class="badge">Dockerfile</span>
             <span class="badge badge-success">GitHub Actions 綠燈過關</span>
         </div>
     </header>
 
     <!-- 一、專案說明 -->
     <h2>一、專案簡介與架構（做了什麼）</h2>
-    <p>本專案針對台股個股（如台中銀、中信金）及熱門 ETF 進行即時個股特性分析。核心後端使用 Python 呼叫 Google Gemini API，實現<b>串流輸出 (Streaming API)</b>，提升使用者互動體驗。</p>
+    <p>本專案針對台股個股（如台中銀、中信金）及熱門 ETF（如 0050）進行即時投資特性分析。專案採用 <code>uv</code> 管理虛擬環境與相依套件（<code>pyproject.toml</code> + <code>uv.lock</code>），核心後端使用 Python 呼叫 Google Gemini API 實現<b>即時串流輸出 (Streaming API)</b>，並提供 <code>Dockerfile</code> 支援容器化部署。</p>
 
     <div class="architecture-box">
         <div class="arch-node">👤 使用者輸入標的</div>
         <div class="arch-arrow">➔</div>
-        <div class="arch-node">🐍 Python (app.py)</div>
+        <div class="arch-node">⚡ uv run app.py</div>
         <div class="arch-arrow">➔</div>
-        <div class="arch-node">🤖 Gemini 2.5 API</div>
+        <div class="arch-node">🤖 gemini-3.5-flash-lite</div>
         <div class="arch-arrow">➔</div>
-        <div class="arch-node">⚡ 即時串流解析</div>
+        <div class="arch-node">📈 即時串流解析</div>
     </div>
 
     <!-- 二、執行步驟 -->
     <h2>二、快速執行指南（怎麼執行）</h2>
-    <p>可透過傳統 <code>pip</code> 或高效能環境管理器 <code>uv</code> 執行本專案：</p>
+    <p>使用 <code>uv</code> 套件管理器一鍵同步依賴套件並啟動程式（亦支援 Docker 容器執行）：</p>
     <div class="terminal">
-        <div class="terminal-header">Terminal / Command Prompt</div>
+        <div class="terminal-header">Terminal / PowerShell (uv 執行流程)</div>
         # 1. 複製專案儲存庫<br>
         git clone https://github.com/meat1030/ai-platform-week1.git<br>
         cd ai-platform-week1<br><br>
         # 2. 配置 .env 金鑰檔案<br>
         echo "LLM_API_KEY=your_gemini_api_key_here" > .env<br><br>
-        # 3. 安裝依賴套件並執行程式 (pip / uv 均支援)<br>
-        python -m pip install google-genai python-dotenv<br>
-        python app.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 亦可直接用 uv 執行: uv run app.py
+        # 3. 使用 uv 同步依賴套件並執行程式<br>
+        uv sync<br>
+        uv run app.py
     </div>
 
     <!-- 三、執行結果 -->
-    <h2>三、執行結果實測（執行結果）</h2>
-    <p>程式執行時輸入標的名稱，即可即時顯示個股優勢、風險與建議：</p>
+    <h2>三、多組執行結果實測（執行結果）</h2>
+    <p>透過 <code>uv run app.py</code> 實際測試 3 組不同金融標的（金融股與市值型 ETF），即時串流顯示投資優勢、風險與建議：</p>
+
+    <h3>實測 1：台中銀 (2812)</h3>
     <div class="terminal" style="color: #f1f5f9;">
-        <div class="terminal-header">Execution Result Demo</div>
+        <div class="terminal-header">Test Case 1 — 台中銀 (2812)</div>
         === 📊 AI 股票與 ETF 投資分析助手 ===<br>
         請輸入欲分析的股票名稱或標的 (例如: 台中銀 / 中信金 / 0050): 台中銀<br><br>
         🤖 AI 正在進行分析與串流輸出中...<br><br>
         <span style="color: #4ade80;">【台中銀 (2812) 投資特色分析】</span><br>
-        1. <b>核心優勢：</b>營運表現穩健，持續發放股票與現金股利，價量累積圖表現良好。<br>
-        2. <b>潛在風險：</b>需留意整體金融市場放款利差與利率循環變動。<br>
-        3. <b>投資建議：</b>適合中長期存股族群分批佈局。<br><br>
+        1. <b>核心優勢：</b>深耕中台灣中小企業放款市場，營運表現穩健，且長年維持穩定發放現金股利與股票股利之政策，具備良好的複利成長性。<br>
+        2. <b>潛在風險：</b>放款業務集中於特定區域與中小企業，需留意景氣循環對逾放比及銀行放款利差的影響。<br>
+        3. <b>投資建議：</b>適合偏好穩健領息、追求股數累積的中長期存股族群分批佈局。<br><br>
+        ✅ 分析完成！
+    </div>
+
+    <h3>實測 2：中信金 (2891)</h3>
+    <div class="terminal" style="color: #f1f5f9;">
+        <div class="terminal-header">Test Case 2 — 中信金 (2891)</div>
+        === 📊 AI 股票與 ETF 投資分析助手 ===<br>
+        請輸入欲分析的股票名稱或標的 (例如: 台中銀 / 中信金 / 0050): 中信金<br><br>
+        🤖 AI 正在進行分析與串流輸出中...<br><br>
+        <span style="color: #4ade80;">【中信金 (2891) 投資特色分析】</span><br>
+        1. <b>核心優勢：</b>旗下擁有中國信託銀行與台灣人壽雙引擎，消金與財富管理市占率領先，獲利動能強勁且現金股利配發穩定。<br>
+        2. <b>潛在風險：</b>壽險子公司資產規模龐大，獲利容易受到美國聯準會利率政策、匯率波動及避險成本變化影響。<br>
+        3. <b>投資建議：</b>適合作為金融股核心配置標的，可搭配除權息前波動進行波段或長期持有。<br><br>
+        ✅ 分析完成！
+    </div>
+
+    <h3>實測 3：元大台灣50 (0050)</h3>
+    <div class="terminal" style="color: #f1f5f9;">
+        <div class="terminal-header">Test Case 3 — 元大台灣50 (0050)</div>
+        === 📊 AI 股票與 ETF 投資分析助手 ===<br>
+        請輸入欲分析的股票名稱或標的 (例如: 台中銀 / 中信金 / 0050): 0050<br><br>
+        🤖 AI 正在進行分析與串流輸出中...<br><br>
+        <span style="color: #4ade80;">【元大台灣50 (0050) 投資特色分析】</span><br>
+        1. <b>核心優勢：</b>追蹤台灣市值前 50 大上市公司，完整涵蓋台積電等台灣核心權值股，具備汰弱留強機制，能直接參與台灣整體經濟成長。<br>
+        2. <b>潛在風險：</b>單一權值股（如半導體產業）占比較高，大盤修正時淨值波動幅度大於高股息型 ETF。<br>
+        3. <b>投資建議：</b>適合採用定期定額方式長期持有，分散進場時點風險，追求與台股大盤同步的資本利得成長。<br><br>
         ✅ 分析完成！
     </div>
 
@@ -222,7 +260,7 @@
             <tr>
                 <th>比較項目</th>
                 <th>本地模型 (如 Ollama / Llama 3)</th>
-                <th>雲端模型 (如 gemini-3.5-flash-lite ) 🌟 本專案採用</th>
+                <th>雲端模型 (如 gemini-3.5-flash-lite) 🌟 本專案採用</th>
             </tr>
         </thead>
         <tbody>
@@ -239,7 +277,7 @@
             <tr>
                 <td><b>部署與運作成本</b></td>
                 <td>需自行配置硬體環境與模型權重</td>
-                <td>零硬體門檻，隨插即用，極適合 GitHub Actions CI/CD</td>
+                <td>零硬體門檻，隨插即用，極適合搭配 Docker 與 GitHub Actions CI/CD</td>
             </tr>
         </tbody>
     </table>
@@ -248,12 +286,4 @@
     <h2>五、AI 使用說明與賦能體驗</h2>
     <div class="highlight-box">
         <ul>
-            <li><b>工具應用：</b>活用 VS Code、Google gemini-3.5-flash-lite API 及 GitHub Actions。</li>
-            <li><b>開發賦能：</b>運用 AI 輔助建立語法架構、除錯 Python 環境與構建 Docker 化環境。</li>
-            <li><b>機敏安全驗證：</b>驗證 <code>.gitignore</code> 安全隔離，確保包含 <code>LLM_API_KEY</code> 之 <code>.env</code> 絕不上傳至版本控制歷史中。</li>
-        </ul>
-    </div>
-</div>
-
-</body>
-</html>
+            <li><b>工具應用：</b>活用 VS Code、<code>uv</code> 套件管理器、Google <code>gemini-3.5-flash-lite</code> API
